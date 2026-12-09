@@ -2,3 +2,7 @@
 ~*
 Thumbs.db
 __pycache__/
+
+# Photoshop MCP: окружение и конфиг с путями этого ПК (создаёт setup_photoshop_mcp.ps1)
+.venv-ps/
+.mcp.json

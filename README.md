@@ -3,8 +3,19 @@
 Пакет для этапа Adobe Photoshop курсового проекта «Столовая „Дастархан“».
 Открой эту папку в Claude (вкладка Code) и напиши: **«Делаем этап Photoshop»** — всё задание описано в `CLAUDE.md`.
 
-Нужно на компьютере: Adobe Photoshop, Python 3 (`pip install pywin32`), Git.
+Нужно на компьютере: Adobe Photoshop, Python 3.10–3.14, Git.
 Результаты (.psd и экспорт) — в `04_Photoshop/`, затем commit + push.
+
+## Photoshop MCP (в комплекте)
+В `_mcp/photoshop/` лежит MCP-сервер [photoshop-mcp-server 0.1.14](https://github.com/loonghao/photoshop-python-api-mcp-server)
+(MIT, через COM — без плагинов в Photoshop) со всеми зависимостями для офлайн-установки (Python 3.10–3.14, Windows x64).
+Установка одной командой из корня репозитория (Claude сделает это сам по `CLAUDE.md`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File _mcp\photoshop\setup_photoshop_mcp.ps1
+```
+
+После неё — **новая сессия Claude** в папке репозитория (или в `Цветочный_магазин`): появятся инструменты `photoshop_*`.
 
 ## Второй проект — «Цветочный магазин „Қызғалдақ“»
 Папка `Цветочный_магазин/` — такой же пакет для этапа Photoshop второго проекта (другой студент).

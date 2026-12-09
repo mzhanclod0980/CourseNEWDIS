@@ -48,9 +48,15 @@
 
 Готово, когда в `Цветочный_магазин/04_Photoshop/` лежат три .psd и экспорты, и всё запушено в этот репозиторий.
 
-## Как управлять Photoshop (Windows)
-- Python + `pip install pywin32`; `win32com.client.Dispatch("Photoshop.Application")`; сложные операции — через
-  `app.DoJavaScript(jsx)` (ExtendScript). **Первым делом проверить**, что Photoshop запускается из скрипта.
+## Как управлять Photoshop (Windows) — через MCP «photoshop»
+**Шаг 0 (один раз на этом ПК).** Если в сессии нет инструментов `mcp__photoshop__*`, запустить из **корня репозитория**
+(папка выше): `powershell -ExecutionPolicy Bypass -File ..\_mcp\photoshop\setup_photoshop_mcp.ps1`
+Скрипт ставит MCP офлайн в `..\.venv-ps`, пишет `.mcp.json` в корень и сюда, проверяет Photoshop по COM.
+Нужен Python 3.10–3.14 (нет — `winget install -e --id Python.Python.3.12`). После скрипта сказать пользователю:
+**начать новую сессию Claude в папке `Цветочный_магазин`** (если спросит про сервер «photoshop» из .mcp.json — разрешить).
+Главный инструмент — **`photoshop_execute_jsx`** (любой ExtendScript, ES3; результат через `return`); остальное —
+создать/открыть/сохранить документ, текстовый слой, заливка, сведения о сессии. Корректирующие слои, маски, фильтры —
+через JSX/ActionManager. Запасной путь без MCP: `..\.venv-ps\Scripts\python.exe` + `win32com.client.Dispatch("Photoshop.Application").DoJavaScript(jsx)`.
 - Открыть PDF-страницу векторно: JSX `PDFOpenOptions` (`page`, `resolution`).
 - Каждый шаг проверять экспортом PNG и просмотром картинки.
 - Файлы > 100 МБ GitHub не примет: держать .psd в разумном размере.
